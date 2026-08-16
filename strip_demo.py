@@ -11,8 +11,8 @@ def strip(demo_path, out_path):
     
     stripped = 0
     
-    while ind < len(data):
-
+    datalength = len(data)
+    while ind < datalength:
         packet_type = data[ind]
         ind += 1
         if packet_type == 7:
@@ -39,6 +39,7 @@ def strip(demo_path, out_path):
                 ind -= 1 + 4 + 4
                 del data[ind:ind+4*2+length+1]
                 stripped += 1
+                datalength -= len(data[ind:ind+4*2+length+1])
                 
             case 5: # UserCmd
                 ind += 4
